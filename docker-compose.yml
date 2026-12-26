@@ -1,0 +1,14 @@
+services:
+  scraping-api:
+    build:
+      context: .
+    container_name: lightpanda-kasaro-api
+    ports:
+      - "8000:8000"
+    environment:
+      KASARO_PROXY_URL: ${KASARO_PROXY_URL:?Set KASARO_PROXY_URL in .env}
+      LIGHTPANDA_HOST: 127.0.0.1
+      LIGHTPANDA_PORT: 9222
+      LIGHTPANDA_LOG_LEVEL: info
+    restart: unless-stopped
+    init: true
