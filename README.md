@@ -4,7 +4,7 @@ A small FastAPI service that connects to a locally running Lightpanda CDP server
 
 ## Architecture
 
-```
+```mermaid
 flowchart TD
     A["Client / API Consumer"] -->|"HTTP Request :8000"| B["FastAPI Application"]
 
